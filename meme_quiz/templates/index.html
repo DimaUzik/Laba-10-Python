@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Який ти мем?</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="card">
+        <h1>Який ти мем?</h1>
+        <p class="subtitle">Відповідай чесно, і ми скажемо, на який інтернет-мем ти схожий.</p>
+
+        <section id="start-screen">
+            <p>У тесті {{ total }} запитань.</p>
+            <button id="start-btn" class="btn">Почати тест</button>
+            <p><a href="{{ url_for('stats') }}">Статистика результатів</a></p>
+        </section>
+
+        <section id="quiz-screen" hidden>
+            <div class="progress"><div id="progress-bar"></div></div>
+            <p id="counter"></p>
+            <h2 id="question"></h2>
+            <div id="options"></div>
+        </section>
+
+        <section id="result-screen" hidden>
+            <p>Ти схожий на:</p>
+            <img id="result-img" alt="">
+            <h2 id="result-name"></h2>
+            <p id="result-desc"></p>
+            <button id="restart-btn" class="btn">Пройти ще раз</button>
+            <p><a href="{{ url_for('stats') }}">Статистика результатів</a></p>
+        </section>
+
+        <p id="error" class="error" hidden></p>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

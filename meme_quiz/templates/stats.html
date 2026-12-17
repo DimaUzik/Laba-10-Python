@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Статистика</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="card">
+        <h1>Статистика результатів</h1>
+        <p class="subtitle">Усього пройдено тестів: {{ total }}</p>
+        <ul class="stats">
+            {% for item in items %}
+            <li>
+                <img src="{{ url_for('static', filename='img/' + item.image) }}" alt="{{ item.name }}">
+                <span class="name">{{ item.name }}</span>
+                <span class="count">{{ item.count }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        <a href="{{ url_for('index') }}">До тесту</a>
+    </main>
+</body>
+</html>
